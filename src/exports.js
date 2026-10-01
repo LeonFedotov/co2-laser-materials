@@ -3,15 +3,16 @@ import { esc, fmt, positive, limitErrors, recipeKey, choicesFor, materialThickne
 export function startingSettings(row) {
   const passMatch = String(row?.passes || '').match(/^(\d+)\b|test (\d+)\b/i);
   const power = row?.controllerPowerPercent;
-  return { speed: row?.speedMmPerSec?.max ?? null, maxPower: power?.max ?? row?.powerPercent?.min ?? null,
+  return { engravingMode: row?.engravingMode || 'fill', speed: row?.speedMmPerSec?.max ?? null, maxPower: power?.max ?? row?.powerPercent?.min ?? null,
     minPower: power?.min ?? row?.powerPercent?.min ?? null, passes: passMatch ? Number(passMatch[1] || passMatch[2]) : null,
     intervalMm: row?.intervalMm ?? null, focusMm: typeof row?.focusBelowTopMm === 'number' ? row.focusBelowTopMm : row?.focusBelowTopMm?.min ?? null,
     lensInches: row?.lensInches ?? null, air: row?.airAssist || '', airOn: Boolean(row?.airAssist && !/^(off|none|no air)/i.test(row.airAssist)) };
 }
 export function profileStartingSettings(recipe, profile, process) {
   const settings = startingSettings(recipe);
-  const limits = [process === 'cutting' ? profile.maxCutSpeed : profile.maxEngraveSpeed, profile.xMaxSpeed,
-    process === 'cutting' ? profile.yMaxSpeed : null].filter(positive);
+  const vector = process === 'cutting' || settings.engravingMode === 'line';
+  const limits = [vector ? profile.maxCutSpeed : profile.maxEngraveSpeed, profile.xMaxSpeed,
+    vector ? profile.yMaxSpeed : null].filter(positive);
   const limit = limits.length ? Math.min(...limits) : Infinity;
   // Choose a value inside the published range. Never rewrite a measured exact test or
   // extrapolate a recipe whose entire speed range exceeds the machine's limit.
@@ -19,6 +20,7 @@ export function profileStartingSettings(recipe, profile, process) {
   return settings;
 }
 export function surfaceTitle(recipe) {
+  if (recipe.engravingMode === 'line') return 'Line engraving';
   if (recipe.method === 'Coating removal') return 'Coating removal';
   if (recipe.method === 'Surface frosting') return 'Glass frosting';
   if (recipe.method === 'Anodized-layer marking') return 'Surface marking';
@@ -37,7 +39,7 @@ export function recipeExportRow(material, process, selection, option, variant, p
   const r = option.recipe, settings = profileStartingSettings(r,profile,process);
   const reason = !positive(r.speedMmPerSec?.min) || !positive(r.powerPercent?.min) ? 'No verified numeric settings supplied.' :
     /incomplete|unverified/i.test(r.evidence) && option.kind !== 'estimate' ? 'Reference has an incomplete setup. Record a complete test to create a preset.' :
-    !settings.passes ? 'Pass count is unspecified.' : process === 'engraving' && !positive(settings.intervalMm) ? 'Line interval is unspecified.' :
+    !settings.passes ? 'Pass count is unspecified.' : process === 'engraving' && settings.engravingMode !== 'line' && !positive(settings.intervalMm) ? 'Line interval is unspecified.' :
     /stage|multi/i.test(r.passes || '') ? 'Staged recipes need separate, explicitly recorded settings.' : '';
   return {key:recipeKey(material.id,process,r.id,variant),material,process,selection,variant,option,settings,reason,
     speedAdjustment:settings.speed !== startingSettings(r).speed ? settings.speed : null};
@@ -76,14 +78,15 @@ export function parentSelection(rows, selected) {
   return { checked: eligible.length > 0 && count === eligible.length, indeterminate: count > 0 && count < eligible.length, disabled: !eligible.length };
 }
 export function cutSettingXml(settings, process, index, name, { output = true, linkPath = '', overscanMm = 0 } = {}) {
+  const scan = process === 'engraving' && settings.engravingMode !== 'line';
   const values = { index, name, ...(linkPath ? {LinkPath:linkPath} : {}), minPower: settings.minPower, maxPower: settings.maxPower,
     minPower2: 0, maxPower2: 0, speed: settings.speed, enableLaser1: output ? 1 : 0, enableLaser2: 0, doOutput: output ? 1 : 0,
     runBlower: settings.airOn ? 1 : 0, numPasses: settings.passes, zOffset: 0, zPerPass: 0, kerf: 0,
     enableCutThroughStart: 0, enableCutThroughEnd: 0, startDelay: 0, endDelay: 0, tabsEnabled: 0, perforate: 0, dotMode: 0,
     rampLength: 0, priority: index,
-    ...(process === 'engraving' ? {interval: settings.intervalMm, scanOpt: 'mergeAll', bidir: 1, angle: 0, crossHatch: 0,
+    ...(scan ? {interval: settings.intervalMm, scanOpt: 'mergeAll', bidir: 1, angle: 0, crossHatch: 0,
       overscan: overscanMm > 0 ? 1 : 0, overscanPercent: overscanMm > 0 ? overscanMm / settings.speed * 100 : 2.5} : {}) };
-  return `<CutSetting type="${process === 'engraving' ? 'Scan' : 'Cut'}">${Object.entries(values).map(([key,value]) => `<${key} Value="${esc(typeof value === 'number' ? fmt(value) : value)}"/>`).join('')}</CutSetting>`;
+  return `<CutSetting type="${scan ? 'Scan' : 'Cut'}">${Object.entries(values).map(([key,value]) => `<${key} Value="${esc(typeof value === 'number' ? fmt(value) : value)}"/>`).join('')}</CutSetting>`;
 }
 export function recipeDescription(row, settings, profile) {
   const r = row.option.recipe;
@@ -124,7 +127,8 @@ export function libraryXml(rows, selected, profile) {
 const interpolate = (a,b,count) => Array.from({length:count},(_,i) => Math.round((a + (b-a) * (count === 1 ? 0 : i/(count-1))) * 1000)/1000);
 export function testPattern(config, profile) {
   const errors = [], cells = [], shapes = [];
-  const kerf = config.type === 'kerf', process = config.type === 'engraving' ? 'engraving' : 'cutting';
+  const kerf = config.type === 'kerf', scan = config.type === 'engraving', process = scan || config.type === 'line' ? 'engraving' : 'cutting';
+  if (!['cutting','engraving','line','kerf'].includes(config.type)) errors.push('Unknown test type.');
   const rows = kerf ? 1 : config.rows, cols = config.cols;
   if (![rows,cols].every(n => Number.isInteger(n) && n >= 1 && n <= 5)) errors.push('Choose 1–5 rows and columns (25 layers maximum).');
   for (const key of ['cellMm','scrapWidth','scrapHeight','thicknessMm']) if (!positive(config[key])) errors.push(`${key} must be greater than zero.`);
@@ -135,8 +139,8 @@ export function testPattern(config, profile) {
   if (kerf && (!Number.isFinite(config.fitMin) || !Number.isFinite(config.fitMax) || config.fitMax < config.fitMin)) errors.push('Fit allowance range is invalid.');
   if (errors.length) return {errors,cells,shapes,width:0,height:0,overscan:0};
   const maxSpeed = config.speedMax;
-  const motionAllowance = process === 'engraving' && positive(profile.xAcceleration) ? maxSpeed ** 2 / (2*profile.xAcceleration) : 0;
-  const overscan = process === 'engraving' ? Math.max(config.overscanMm,motionAllowance) : 0;
+  const motionAllowance = scan && positive(profile.xAcceleration) ? maxSpeed ** 2 / (2*profile.xAcceleration) : 0;
+  const overscan = scan ? Math.max(config.overscanMm,motionAllowance) : 0;
   const slotWidths = kerf ? interpolate(config.fitMin,config.fitMax,cols).map(fit => config.thicknessMm + fit) : [];
   if (slotWidths.some(w => !positive(w) || w >= config.cellMm - 2)) errors.push('Fit slots must be positive and leave at least 1 mm of material on each side. Increase cell size or reduce allowance.');
   const pitchX = (kerf ? config.cellMm * 2 + 4 : config.cellMm) + config.gapMm;
@@ -148,7 +152,7 @@ export function testPattern(config, profile) {
   const speeds = interpolate(config.speedMax,config.speedMin,rows), powers = interpolate(config.powerMin,config.powerMax,cols);
   for (let r=0;r<rows;r++) for (let c=0;c<cols;c++) {
     const index = r*cols+c, label = `${String.fromCharCode(65+r)}${c+1}`;
-    const settings = { speed: speeds[r], minPower: config.minMode === 'same' ? powers[c] : config.controllerMin,
+    const settings = { engravingMode: config.type === 'line' ? 'line' : 'fill', speed: speeds[r], minPower: config.minMode === 'same' ? powers[c] : config.controllerMin,
       maxPower: powers[c], passes: config.passes, intervalMm: config.intervalMm, airOn: config.airOn,
       focusMm: config.focusMm, lensInches: config.lensInches, air: config.air };
     for (const message of limitErrors(settings,profile,process)) if (!errors.includes(message)) errors.push(message);

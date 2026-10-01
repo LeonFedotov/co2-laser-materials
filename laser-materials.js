@@ -4,7 +4,7 @@
 
 export const catalogMeta = {
   title: 'CO₂ Material Catalog',
-  revision: '2026-09-23',
+  revision: '2026-10-01',
   machine: 'CO₂ glass-tube material reference; selectable rated wattage',
   units: {
     speed: 'mm/s',
@@ -5828,6 +5828,42 @@ export const materials = [
         },
         testedRecipe: null,
         kerfMm: null
+      },
+      {
+        "id": "L-E10",
+        "process": "engraving",
+        "engravingMode": "line",
+        "method": "Line engraving / scoring",
+        "thicknessMm": null,
+        "evidence": "Suggested 60 W starting point · untested",
+        "speedMmPerSec": {
+          "min": 100,
+          "max": 150
+        },
+        "powerPercent": {
+          "min": 15,
+          "max": 20
+        },
+        "controllerPowerPercent": null,
+        "passes": "1 to test",
+        "focusBelowTopMm": 0,
+        "lensInches": 2,
+        "intervalMm": null,
+        "dpi": null,
+        "airAssist": "Low air",
+        "testedRecipe": null,
+        "warning": "Untested starting range for a 60 W glass-tube CO₂ laser. Confirm the tube fires consistently at the selected Min power and test on scrap before lettering.",
+        "notes": "Use LightBurn Line mode for surface outlines, strokes and single-line fonts. Standard fonts trace both edges; use a single-line font for one stroke per letter. Focus on the top surface. Min=Max is a provisional starting choice; check corners for excess heat. These numeric values are app suggestions, not manufacturer-tested acrylic settings. Cast acrylic usually gives a frosted mark; contrast varies with pigment.",
+        "source": {
+          "title": "Trotec: vector engraving / scoring (method guidance, not numeric settings)",
+          "url": "https://www.troteclaser.com/en-us/helpcenter/software/graphics-software/raster-engraving-vector-engraving"
+        },
+        "additionalSources": [
+          {
+            "title": "Thunder: Min/Max power and low-speed scoring (controller guidance)",
+            "url": "https://www.thunderlaserusa.com/knowledge/the-usual-suspects-and-preparing-for-your-1-hr-training"
+          }
+        ]
       }
     ],
     cuttingAvailability: 'Recipes available below',
@@ -7213,6 +7249,42 @@ export const materials = [
         },
         testedRecipe: null,
         kerfMm: null
+      },
+      {
+        "id": "L-E11",
+        "process": "engraving",
+        "engravingMode": "line",
+        "method": "Line engraving / scoring",
+        "thicknessMm": null,
+        "evidence": "Suggested 60 W starting point · untested",
+        "speedMmPerSec": {
+          "min": 100,
+          "max": 150
+        },
+        "powerPercent": {
+          "min": 15,
+          "max": 20
+        },
+        "controllerPowerPercent": null,
+        "passes": "1 to test",
+        "focusBelowTopMm": 0,
+        "lensInches": 2,
+        "intervalMm": null,
+        "dpi": null,
+        "airAssist": "Low air",
+        "testedRecipe": null,
+        "warning": "Untested starting range for a 60 W glass-tube CO₂ laser. Confirm the tube fires consistently at the selected Min power and test on scrap before lettering.",
+        "notes": "Use LightBurn Line mode for surface outlines, strokes and single-line fonts. Standard fonts trace both edges; use a single-line font for one stroke per letter. Focus on the top surface. Min=Max is a provisional starting choice; check corners for excess heat. These numeric values are app suggestions, not manufacturer-tested acrylic settings. Cast acrylic usually gives a frosted mark; contrast varies with pigment.",
+        "source": {
+          "title": "Trotec: vector engraving / scoring (method guidance, not numeric settings)",
+          "url": "https://www.troteclaser.com/en-us/helpcenter/software/graphics-software/raster-engraving-vector-engraving"
+        },
+        "additionalSources": [
+          {
+            "title": "Thunder: Min/Max power and low-speed scoring (controller guidance)",
+            "url": "https://www.thunderlaserusa.com/knowledge/the-usual-suspects-and-preparing-for-your-1-hr-training"
+          }
+        ]
       }
     ],
     cuttingAvailability: 'Recipes available below',
@@ -8406,6 +8478,42 @@ export const materials = [
         },
         testedRecipe: null,
         kerfMm: null
+      },
+      {
+        "id": "L-E12",
+        "process": "engraving",
+        "engravingMode": "line",
+        "method": "Line engraving / scoring",
+        "thicknessMm": null,
+        "evidence": "Suggested 60 W starting point · untested",
+        "speedMmPerSec": {
+          "min": 100,
+          "max": 150
+        },
+        "powerPercent": {
+          "min": 15,
+          "max": 20
+        },
+        "controllerPowerPercent": null,
+        "passes": "1 to test",
+        "focusBelowTopMm": 0,
+        "lensInches": 2,
+        "intervalMm": null,
+        "dpi": null,
+        "airAssist": "Low air",
+        "testedRecipe": null,
+        "warning": "Untested starting range for a 60 W glass-tube CO₂ laser. Confirm the tube fires consistently at the selected Min power and test on scrap before lettering.",
+        "notes": "Use LightBurn Line mode for surface outlines, strokes and single-line fonts. Standard fonts trace both edges; use a single-line font for one stroke per letter. Focus on the top surface. Min=Max is a provisional starting choice; check corners for excess heat. These numeric values are app suggestions, not manufacturer-tested acrylic settings. Extruded acrylic may leave a clear, melted groove instead of white frosting.",
+        "source": {
+          "title": "Trotec: vector engraving / scoring (method guidance, not numeric settings)",
+          "url": "https://www.troteclaser.com/en-us/helpcenter/software/graphics-software/raster-engraving-vector-engraving"
+        },
+        "additionalSources": [
+          {
+            "title": "Thunder: Min/Max power and low-speed scoring (controller guidance)",
+            "url": "https://www.thunderlaserusa.com/knowledge/the-usual-suspects-and-preparing-for-your-1-hr-training"
+          }
+        ]
       }
     ],
     cuttingAvailability: 'Recipes available below',

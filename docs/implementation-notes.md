@@ -33,6 +33,10 @@ GRBL speed values are divided by 60 (mm/min → mm/s). Rated optical watts, prac
 
 ## Export details and limits
 
+Engraving recipes and recorded tests can specify `engravingMode: 'line'`; omitted mode retains the existing raster behavior. Line engraving uses native `CutSetting type="Cut"` with `Thickness="-1.0000"` and `NoThickTitle="Line engraving"`, with no interval or scanning fields. It checks both axis limits and the vector/cutting job speed limit. Line test grids keep one vector layer per square, omit raster travel allowance, and preserve mode through result recording and backups.
+
+The acrylic L-E10/L-E11/L-E12 numeric ranges are explicitly untested app suggestions. Trotec's raster/vector guidance supports the process distinction, and Thunder's training guidance explains controller Min/Max behavior; neither is presented as a source for those numeric acrylic values. No physical test date or success claim is attached.
+
 Library recipe IDs are compound material/operation/recipe/variant keys because some source IDs are shared across materials. Surface engraving uses native `Thickness="-1.0000"` plus `NoThickTitle` and matching title-based link paths. Titles are Engraving, Glass frosting, Coating removal or Surface marking. A reference power range is not interpreted as controller Min/Max. Incomplete references cannot become presets merely by selecting them. The two MDF reports retain their date and one-pass result but remain starting points when converted into a specific numeric pair.
 
 Test grids support up to 5 × 5 cells, with one layer per cell, starting at highest speed/lowest power. Labels use layer 29, laser disabled and Output OFF. Shape coordinates are in millimeters; Y is converted from screen coordinates to LightBurn's Y-up geometry. Fit coupons include an inside slot (stock thickness plus allowance) and a mating tab coupon, with no kerf compensation. Focus is documented but Z motion stays disabled.

@@ -313,7 +313,7 @@ lucide.createIcons({icons});\``);if(typeof c>"u")throw new Error("`createIcons()
 
 const catalogMeta = {
   title: 'CO₂ Material Catalog',
-  revision: '2026-09-23',
+  revision: '2026-10-01',
   machine: 'CO₂ glass-tube material reference; selectable rated wattage',
   units: {
     speed: 'mm/s',
@@ -6137,6 +6137,42 @@ const materials = [
         },
         testedRecipe: null,
         kerfMm: null
+      },
+      {
+        "id": "L-E10",
+        "process": "engraving",
+        "engravingMode": "line",
+        "method": "Line engraving / scoring",
+        "thicknessMm": null,
+        "evidence": "Suggested 60 W starting point · untested",
+        "speedMmPerSec": {
+          "min": 100,
+          "max": 150
+        },
+        "powerPercent": {
+          "min": 15,
+          "max": 20
+        },
+        "controllerPowerPercent": null,
+        "passes": "1 to test",
+        "focusBelowTopMm": 0,
+        "lensInches": 2,
+        "intervalMm": null,
+        "dpi": null,
+        "airAssist": "Low air",
+        "testedRecipe": null,
+        "warning": "Untested starting range for a 60 W glass-tube CO₂ laser. Confirm the tube fires consistently at the selected Min power and test on scrap before lettering.",
+        "notes": "Use LightBurn Line mode for surface outlines, strokes and single-line fonts. Standard fonts trace both edges; use a single-line font for one stroke per letter. Focus on the top surface. Min=Max is a provisional starting choice; check corners for excess heat. These numeric values are app suggestions, not manufacturer-tested acrylic settings. Cast acrylic usually gives a frosted mark; contrast varies with pigment.",
+        "source": {
+          "title": "Trotec: vector engraving / scoring (method guidance, not numeric settings)",
+          "url": "https://www.troteclaser.com/en-us/helpcenter/software/graphics-software/raster-engraving-vector-engraving"
+        },
+        "additionalSources": [
+          {
+            "title": "Thunder: Min/Max power and low-speed scoring (controller guidance)",
+            "url": "https://www.thunderlaserusa.com/knowledge/the-usual-suspects-and-preparing-for-your-1-hr-training"
+          }
+        ]
       }
     ],
     cuttingAvailability: 'Recipes available below',
@@ -7522,6 +7558,42 @@ const materials = [
         },
         testedRecipe: null,
         kerfMm: null
+      },
+      {
+        "id": "L-E11",
+        "process": "engraving",
+        "engravingMode": "line",
+        "method": "Line engraving / scoring",
+        "thicknessMm": null,
+        "evidence": "Suggested 60 W starting point · untested",
+        "speedMmPerSec": {
+          "min": 100,
+          "max": 150
+        },
+        "powerPercent": {
+          "min": 15,
+          "max": 20
+        },
+        "controllerPowerPercent": null,
+        "passes": "1 to test",
+        "focusBelowTopMm": 0,
+        "lensInches": 2,
+        "intervalMm": null,
+        "dpi": null,
+        "airAssist": "Low air",
+        "testedRecipe": null,
+        "warning": "Untested starting range for a 60 W glass-tube CO₂ laser. Confirm the tube fires consistently at the selected Min power and test on scrap before lettering.",
+        "notes": "Use LightBurn Line mode for surface outlines, strokes and single-line fonts. Standard fonts trace both edges; use a single-line font for one stroke per letter. Focus on the top surface. Min=Max is a provisional starting choice; check corners for excess heat. These numeric values are app suggestions, not manufacturer-tested acrylic settings. Cast acrylic usually gives a frosted mark; contrast varies with pigment.",
+        "source": {
+          "title": "Trotec: vector engraving / scoring (method guidance, not numeric settings)",
+          "url": "https://www.troteclaser.com/en-us/helpcenter/software/graphics-software/raster-engraving-vector-engraving"
+        },
+        "additionalSources": [
+          {
+            "title": "Thunder: Min/Max power and low-speed scoring (controller guidance)",
+            "url": "https://www.thunderlaserusa.com/knowledge/the-usual-suspects-and-preparing-for-your-1-hr-training"
+          }
+        ]
       }
     ],
     cuttingAvailability: 'Recipes available below',
@@ -8715,6 +8787,42 @@ const materials = [
         },
         testedRecipe: null,
         kerfMm: null
+      },
+      {
+        "id": "L-E12",
+        "process": "engraving",
+        "engravingMode": "line",
+        "method": "Line engraving / scoring",
+        "thicknessMm": null,
+        "evidence": "Suggested 60 W starting point · untested",
+        "speedMmPerSec": {
+          "min": 100,
+          "max": 150
+        },
+        "powerPercent": {
+          "min": 15,
+          "max": 20
+        },
+        "controllerPowerPercent": null,
+        "passes": "1 to test",
+        "focusBelowTopMm": 0,
+        "lensInches": 2,
+        "intervalMm": null,
+        "dpi": null,
+        "airAssist": "Low air",
+        "testedRecipe": null,
+        "warning": "Untested starting range for a 60 W glass-tube CO₂ laser. Confirm the tube fires consistently at the selected Min power and test on scrap before lettering.",
+        "notes": "Use LightBurn Line mode for surface outlines, strokes and single-line fonts. Standard fonts trace both edges; use a single-line font for one stroke per letter. Focus on the top surface. Min=Max is a provisional starting choice; check corners for excess heat. These numeric values are app suggestions, not manufacturer-tested acrylic settings. Extruded acrylic may leave a clear, melted groove instead of white frosting.",
+        "source": {
+          "title": "Trotec: vector engraving / scoring (method guidance, not numeric settings)",
+          "url": "https://www.troteclaser.com/en-us/helpcenter/software/graphics-software/raster-engraving-vector-engraving"
+        },
+        "additionalSources": [
+          {
+            "title": "Thunder: Min/Max power and low-speed scoring (controller guidance)",
+            "url": "https://www.thunderlaserusa.com/knowledge/the-usual-suspects-and-preparing-for-your-1-hr-training"
+          }
+        ]
       }
     ],
     cuttingAvailability: 'Recipes available below',
@@ -19031,7 +19139,7 @@ function validateProfile(p) {
 function testComplete(t) {
   return positive(t.speed) && Number.isFinite(t.minPower) && t.minPower >= 0 && positive(t.maxPower) && t.minPower <= t.maxPower && t.maxPower <= 100 &&
     Number.isInteger(t.passes) && t.passes > 0 && positive(t.thicknessMm) && positive(t.lensInches) && Number.isFinite(t.focusMm) &&
-    Boolean(t.air?.trim()) && (t.process !== 'engraving' || positive(t.intervalMm));
+    Boolean(t.air?.trim()) && (t.process !== 'engraving' || t.engravingMode === 'line' || positive(t.intervalMm));
 }
 const testSuccess = t => t.process === 'cutting' ? t.outcome === 'through' : t.outcome === 'good';
 function testMatches(t, p, m) {
@@ -19039,6 +19147,7 @@ function testMatches(t, p, m) {
 }
 function validateTest(t) {
   const errors = [];
+  if (t.engravingMode != null && !['line','fill'].includes(t.engravingMode)) errors.push('Choose Line or Fill engraving.');
   if (!['cutting','engraving'].includes(t.process)) errors.push('Choose an operation.');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(t.date || '') || Number.isNaN(Date.parse(t.date))) errors.push('Enter a test date.');
   if (!positive(t.thicknessMm)) errors.push('Enter the stock thickness.');
@@ -19052,7 +19161,7 @@ function validateTest(t) {
   return errors;
 }
 function testRecipe(t) {
-  return { id: t.id, process: t.process, method: t.method || 'User test', thicknessMm: t.thicknessMm,
+  return { id: t.id, process: t.process, engravingMode: t.engravingMode || 'fill', method: t.method || 'User test', thicknessMm: t.thicknessMm,
     speedMmPerSec: { min: t.speed, max: t.speed }, powerPercent: { min: t.maxPower, max: t.maxPower },
     controllerPowerPercent: { min: t.minPower, max: t.maxPower }, passes: String(t.passes),
     focusBelowTopMm: t.focusMm, lensInches: t.lensInches,
@@ -19149,13 +19258,14 @@ function limitErrors(settings, profile, process) {
   if (!positive(settings.speed)) errors.push('Exact speed is missing.');
   if (!positive(settings.maxPower) || settings.maxPower > 100 || !Number.isFinite(settings.minPower) || settings.minPower < 0 || settings.minPower > settings.maxPower) errors.push('Valid controller Min/Max power is required.');
   if (!Number.isInteger(settings.passes) || settings.passes < 1) errors.push('A whole pass count is required.');
-  const speedLimit = process === 'cutting' ? profile.maxCutSpeed : profile.maxEngraveSpeed;
+  const vector = process === 'cutting' || settings.engravingMode === 'line';
+  const speedLimit = vector ? profile.maxCutSpeed : profile.maxEngraveSpeed;
   if (speedLimit != null && settings.speed > speedLimit) errors.push(`Speed exceeds this laser’s ${fmt(speedLimit)} mm/s ${process} limit.`);
   if (profile.xMaxSpeed != null && settings.speed > profile.xMaxSpeed) errors.push('Speed exceeds the X-axis motion limit.');
-  if (process === 'cutting' && profile.yMaxSpeed != null && settings.speed > profile.yMaxSpeed) errors.push('Speed exceeds the Y-axis motion limit.');
+  if (vector && profile.yMaxSpeed != null && settings.speed > profile.yMaxSpeed) errors.push('Speed exceeds the Y-axis motion limit.');
   if (profile.maxPowerPercent != null && settings.maxPower > profile.maxPowerPercent) errors.push('Power exceeds the allowed command limit.');
   if (profile.firingPercent != null && settings.minPower < profile.firingPercent) errors.push('Minimum power is below the recorded firing threshold.');
-  if (process === 'engraving' && !positive(settings.intervalMm)) errors.push('Engraving line interval is missing.');
+  if (process === 'engraving' && !vector && !positive(settings.intervalMm)) errors.push('Engraving line interval is missing.');
   return errors;
 }
 
@@ -19163,15 +19273,16 @@ function limitErrors(settings, profile, process) {
 function startingSettings(row) {
   const passMatch = String(row?.passes || '').match(/^(\d+)\b|test (\d+)\b/i);
   const power = row?.controllerPowerPercent;
-  return { speed: row?.speedMmPerSec?.max ?? null, maxPower: power?.max ?? row?.powerPercent?.min ?? null,
+  return { engravingMode: row?.engravingMode || 'fill', speed: row?.speedMmPerSec?.max ?? null, maxPower: power?.max ?? row?.powerPercent?.min ?? null,
     minPower: power?.min ?? row?.powerPercent?.min ?? null, passes: passMatch ? Number(passMatch[1] || passMatch[2]) : null,
     intervalMm: row?.intervalMm ?? null, focusMm: typeof row?.focusBelowTopMm === 'number' ? row.focusBelowTopMm : row?.focusBelowTopMm?.min ?? null,
     lensInches: row?.lensInches ?? null, air: row?.airAssist || '', airOn: Boolean(row?.airAssist && !/^(off|none|no air)/i.test(row.airAssist)) };
 }
 function profileStartingSettings(recipe, profile, process) {
   const settings = startingSettings(recipe);
-  const limits = [process === 'cutting' ? profile.maxCutSpeed : profile.maxEngraveSpeed, profile.xMaxSpeed,
-    process === 'cutting' ? profile.yMaxSpeed : null].filter(positive);
+  const vector = process === 'cutting' || settings.engravingMode === 'line';
+  const limits = [vector ? profile.maxCutSpeed : profile.maxEngraveSpeed, profile.xMaxSpeed,
+    vector ? profile.yMaxSpeed : null].filter(positive);
   const limit = limits.length ? Math.min(...limits) : Infinity;
   // Choose a value inside the published range. Never rewrite a measured exact test or
   // extrapolate a recipe whose entire speed range exceeds the machine's limit.
@@ -19179,6 +19290,7 @@ function profileStartingSettings(recipe, profile, process) {
   return settings;
 }
 function surfaceTitle(recipe) {
+  if (recipe.engravingMode === 'line') return 'Line engraving';
   if (recipe.method === 'Coating removal') return 'Coating removal';
   if (recipe.method === 'Surface frosting') return 'Glass frosting';
   if (recipe.method === 'Anodized-layer marking') return 'Surface marking';
@@ -19197,7 +19309,7 @@ function recipeExportRow(material, process, selection, option, variant, profile)
   const r = option.recipe, settings = profileStartingSettings(r,profile,process);
   const reason = !positive(r.speedMmPerSec?.min) || !positive(r.powerPercent?.min) ? 'No verified numeric settings supplied.' :
     /incomplete|unverified/i.test(r.evidence) && option.kind !== 'estimate' ? 'Reference has an incomplete setup. Record a complete test to create a preset.' :
-    !settings.passes ? 'Pass count is unspecified.' : process === 'engraving' && !positive(settings.intervalMm) ? 'Line interval is unspecified.' :
+    !settings.passes ? 'Pass count is unspecified.' : process === 'engraving' && settings.engravingMode !== 'line' && !positive(settings.intervalMm) ? 'Line interval is unspecified.' :
     /stage|multi/i.test(r.passes || '') ? 'Staged recipes need separate, explicitly recorded settings.' : '';
   return {key:recipeKey(material.id,process,r.id,variant),material,process,selection,variant,option,settings,reason,
     speedAdjustment:settings.speed !== startingSettings(r).speed ? settings.speed : null};
@@ -19236,14 +19348,15 @@ function parentSelection(rows, selected) {
   return { checked: eligible.length > 0 && count === eligible.length, indeterminate: count > 0 && count < eligible.length, disabled: !eligible.length };
 }
 function cutSettingXml(settings, process, index, name, { output = true, linkPath = '', overscanMm = 0 } = {}) {
+  const scan = process === 'engraving' && settings.engravingMode !== 'line';
   const values = { index, name, ...(linkPath ? {LinkPath:linkPath} : {}), minPower: settings.minPower, maxPower: settings.maxPower,
     minPower2: 0, maxPower2: 0, speed: settings.speed, enableLaser1: output ? 1 : 0, enableLaser2: 0, doOutput: output ? 1 : 0,
     runBlower: settings.airOn ? 1 : 0, numPasses: settings.passes, zOffset: 0, zPerPass: 0, kerf: 0,
     enableCutThroughStart: 0, enableCutThroughEnd: 0, startDelay: 0, endDelay: 0, tabsEnabled: 0, perforate: 0, dotMode: 0,
     rampLength: 0, priority: index,
-    ...(process === 'engraving' ? {interval: settings.intervalMm, scanOpt: 'mergeAll', bidir: 1, angle: 0, crossHatch: 0,
+    ...(scan ? {interval: settings.intervalMm, scanOpt: 'mergeAll', bidir: 1, angle: 0, crossHatch: 0,
       overscan: overscanMm > 0 ? 1 : 0, overscanPercent: overscanMm > 0 ? overscanMm / settings.speed * 100 : 2.5} : {}) };
-  return `<CutSetting type="${process === 'engraving' ? 'Scan' : 'Cut'}">${Object.entries(values).map(([key,value]) => `<${key} Value="${esc(typeof value === 'number' ? fmt(value) : value)}"/>`).join('')}</CutSetting>`;
+  return `<CutSetting type="${scan ? 'Scan' : 'Cut'}">${Object.entries(values).map(([key,value]) => `<${key} Value="${esc(typeof value === 'number' ? fmt(value) : value)}"/>`).join('')}</CutSetting>`;
 }
 function recipeDescription(row, settings, profile) {
   const r = row.option.recipe;
@@ -19284,7 +19397,8 @@ function libraryXml(rows, selected, profile) {
 const interpolate = (a,b,count) => Array.from({length:count},(_,i) => Math.round((a + (b-a) * (count === 1 ? 0 : i/(count-1))) * 1000)/1000);
 function testPattern(config, profile) {
   const errors = [], cells = [], shapes = [];
-  const kerf = config.type === 'kerf', process = config.type === 'engraving' ? 'engraving' : 'cutting';
+  const kerf = config.type === 'kerf', scan = config.type === 'engraving', process = scan || config.type === 'line' ? 'engraving' : 'cutting';
+  if (!['cutting','engraving','line','kerf'].includes(config.type)) errors.push('Unknown test type.');
   const rows = kerf ? 1 : config.rows, cols = config.cols;
   if (![rows,cols].every(n => Number.isInteger(n) && n >= 1 && n <= 5)) errors.push('Choose 1–5 rows and columns (25 layers maximum).');
   for (const key of ['cellMm','scrapWidth','scrapHeight','thicknessMm']) if (!positive(config[key])) errors.push(`${key} must be greater than zero.`);
@@ -19295,8 +19409,8 @@ function testPattern(config, profile) {
   if (kerf && (!Number.isFinite(config.fitMin) || !Number.isFinite(config.fitMax) || config.fitMax < config.fitMin)) errors.push('Fit allowance range is invalid.');
   if (errors.length) return {errors,cells,shapes,width:0,height:0,overscan:0};
   const maxSpeed = config.speedMax;
-  const motionAllowance = process === 'engraving' && positive(profile.xAcceleration) ? maxSpeed ** 2 / (2*profile.xAcceleration) : 0;
-  const overscan = process === 'engraving' ? Math.max(config.overscanMm,motionAllowance) : 0;
+  const motionAllowance = scan && positive(profile.xAcceleration) ? maxSpeed ** 2 / (2*profile.xAcceleration) : 0;
+  const overscan = scan ? Math.max(config.overscanMm,motionAllowance) : 0;
   const slotWidths = kerf ? interpolate(config.fitMin,config.fitMax,cols).map(fit => config.thicknessMm + fit) : [];
   if (slotWidths.some(w => !positive(w) || w >= config.cellMm - 2)) errors.push('Fit slots must be positive and leave at least 1 mm of material on each side. Increase cell size or reduce allowance.');
   const pitchX = (kerf ? config.cellMm * 2 + 4 : config.cellMm) + config.gapMm;
@@ -19308,7 +19422,7 @@ function testPattern(config, profile) {
   const speeds = interpolate(config.speedMax,config.speedMin,rows), powers = interpolate(config.powerMin,config.powerMax,cols);
   for (let r=0;r<rows;r++) for (let c=0;c<cols;c++) {
     const index = r*cols+c, label = `${String.fromCharCode(65+r)}${c+1}`;
-    const settings = { speed: speeds[r], minPower: config.minMode === 'same' ? powers[c] : config.controllerMin,
+    const settings = { engravingMode: config.type === 'line' ? 'line' : 'fill', speed: speeds[r], minPower: config.minMode === 'same' ? powers[c] : config.controllerMin,
       maxPower: powers[c], passes: config.passes, intervalMm: config.intervalMm, airOn: config.airOn,
       focusMm: config.focusMm, lensInches: config.lensInches, air: config.air };
     for (const message of limitErrors(settings,profile,process)) if (!errors.includes(message)) errors.push(message);
@@ -19519,7 +19633,7 @@ function processPanel(m,process) {
   const speed=r?`${rangeText(r.speedMmPerSec,true)} ${profile().unit}`:'—';
   const power=r?.controllerPowerPercent?`${fmt(r.controllerPowerPercent.max)}% max / ${fmt(r.controllerPowerPercent.min)}% min`:r?`${rangeText(r.powerPercent)}% window`:'—';
   const pin=workspace.pins.find(p=>p.materialId===m.id && p.recipeId===r?.id && p.profileId===profile().id && p.thicknessMm===s.thickness && p.variant===s.variant && p.process===process);
-  const metrics=r?[['Speed',speed],['Power',power],['Passes',r.passes || 'Unspecified'],['Focus below top',settings.focusMm==null?'Unspecified':`${fmt(settings.focusMm)} mm`],['Lens',r.lensInches?`${r.lensInches}″`:'Unspecified'],...(cut?[]:[['Interval',r.intervalMm?`${fmt(r.intervalMm)} mm`:'Unspecified']])]:[];
+  const metrics=r?[['Speed',speed],['Power',power],['Passes',r.passes || 'Unspecified'],['Focus below top',settings.focusMm==null?'Unspecified':`${fmt(settings.focusMm)} mm`],['Lens',r.lensInches?`${r.lensInches}″`:'Unspecified'],...(cut?[]:[['Mode',r.engravingMode==='line'?'Line · surface scoring':'Fill · raster'],...(r.engravingMode==='line'?[]:[['Interval',r.intervalMm?`${fmt(r.intervalMm)} mm`:'Unspecified']])])]:[];
   return `<section class="lc-process" aria-label="${cut?'Cutting':'Engraving'}"><h3>${icon(cut?'scissors':'scan-line')}${cut?'Cutting':'Engraving & marking'}</h3><div class="lc-inline-fields">${control}${recipeControl}</div>
     <div class="lc-recipe-download"><button class="lc-btn" data-action="download-material" data-id="${m.id}" data-process="${process}" aria-label="Download ${esc(m.name)} ${esc(downloadLabel)} .clb" ${downloadReason?'disabled':''}>${icon('download')}Download ${esc(downloadLabel)} .clb</button><small>${downloadReason?esc(downloadReason):`One preset · ${esc(r.id)} · ${fmt(speedDisplay(exportRow.settings.speed,profile().unit))} ${profile().unit}${exportRow.speedAdjustment!=null?' (adjusted to machine limit; untested)':''}<br>Add with LightBurn’s Merge Library With.`}</small></div>
     ${r?`<p class="lc-evidence" data-kind="${selected.kind}">${esc(r.evidence)}</p><dl class="lc-settings">${metrics.map(([label,value])=>`<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>
@@ -19634,7 +19748,7 @@ function openMaterialForm(id) {
 function openTest(id,process,seed=null) {
   const m=materialById(id),s=stock(m),r=currentChoice(m,process).selected?.recipe,values=startingSettings(r);
   const exact = r?.exactTest || (r?.speedMmPerSec?.min===r?.speedMmPerSec?.max && positive(r?.speedMmPerSec?.min));
-  testDraft={ materialId:id, process, thicknessMm:s.thickness,variant:s.variant,methodId:s.method,method:process==='engraving'?materialMethods(m,allTests()).find(x=>x.id===s.method)?.label:'Through cutting',
+  testDraft={ materialId:id, process, engravingMode:r?.engravingMode || 'fill', thicknessMm:s.thickness,variant:s.variant,methodId:s.method,method:process==='engraving'?materialMethods(m,allTests()).find(x=>x.id===s.method)?.label:'Through cutting',
     baseRecipeId:r?.id || '',date:today(), speed:exact?values.speed:null, minPower:r?.controllerPowerPercent?.min??null,maxPower:r?.controllerPowerPercent?.max??(r?.powerPercent?.min===r?.powerPercent?.max?values.maxPower:null),
     passes:values.passes,focusMm:values.focusMm,lensInches:profile().lensConfirmed?profile().lensInches:values.lensInches,air:values.air,intervalMm:values.intervalMm,
     outcome:'observation',notes:'',supplier:m.supplier || '',batch:'',kerfMm:null,actualThicknessMm:null,photo:null,...seed };
@@ -19642,14 +19756,14 @@ function openTest(id,process,seed=null) {
 }
 function testForm(m,r) {
   const t=testDraft,p=profile(),cut=t.process==='cutting';
-  openPanel('Record a material test',`<p class="lc-test-context">${esc(m.name)} · ${fmt(t.thicknessMm)} mm · ${processName(t.process)} · ${esc(p.name)}</p>
+  openPanel('Record a material test',`<p class="lc-test-context">${esc(m.name)} · ${fmt(t.thicknessMm)} mm · ${t.engravingMode==='line'?'Line engraving':processName(t.process)} · ${esc(p.name)}</p>
     <p class="lc-notice">${t.cellLabel?`Cell ${esc(t.cellLabel)} settings are prefilled. Record the result after running it.`:'Enter the actual settings used. Unknown exact values may stay blank; the result will be a partial observation.'}${r?.speedMmPerSec?.min!==r?.speedMmPerSec?.max?` Reference speed: ${rangeText(r?.speedMmPerSec,true)} ${p.unit}.`:''}</p>
     <form id="test-form">${errorsBox}<div class="lc-form-grid">
       ${field('date','Test date',t.date,'type="date" required')}${num('thicknessMm','Nominal stock thickness · mm',t.thicknessMm,'required min="0.001"')}
       ${num('speed','Actual speed · '+p.unit,speedDisplay(t.speed,p.unit),'min="0.001" placeholder="Unknown"')}${num('passes','Passes used',t.passes,'step="1" min="1" placeholder="Unknown"')}
       ${num('minPower','Controller Min · %',t.minPower,'min="0" max="100" placeholder="Unknown"')}${num('maxPower','Controller Max · %',t.maxPower,'min="0" max="100" placeholder="Unknown"')}
       ${num('focusMm','Focus below top · mm',t.focusMm,'placeholder="Unknown"')}${num('lensInches','Installed lens · inches',t.lensInches,'min="0.1" placeholder="Unknown"')}
-      ${field('air','Air assist used',t.air,'placeholder="Pressure / flow, manual or off" maxlength="150"')}${cut?'':num('intervalMm','Line interval · mm',t.intervalMm,'min="0.001" placeholder="Unknown"')}
+      ${field('air','Air assist used',t.air,'placeholder="Pressure / flow, manual or off" maxlength="150"')}${cut||t.engravingMode==='line'?'':num('intervalMm','Line interval · mm',t.intervalMm,'min="0.001" placeholder="Unknown"')}
       ${selectField('outcome','Physical result',cut?[['observation','Observation only'],['through','Cut through'],['partial','Partial cut'],['failed','Failed']]:[['observation','Observation only'],['good','Good / usable'],['fair','Fair'],['poor','Poor / failed']],t.outcome)}
       ${textArea('notes','Notes / edge quality',t.notes,'maxlength="5000"')}
     </div><details class="lc-section"><summary>Stock, measurements & photo</summary><div class="lc-form-grid">
@@ -19679,7 +19793,7 @@ function renderExport() {
   const visible=filteredExportRows(),grouped=new Map();for(const row of visible){if(!grouped.has(row.material.id))grouped.set(row.material.id,[]);grouped.get(row.material.id).push(row);}
   $('#export-rows').innerHTML=[...grouped.values()].map(rows=>`<details class="lc-export-group" open><summary><input type="checkbox" data-export-parent="${rows[0].material.id}" aria-label="Select ${esc(rows[0].material.name)} recipes"><b>${esc(rows[0].material.name)}</b><span class="lc-minor">${rows.length} recipes</span></summary>
     ${rows[0].material.warnings.length?`<p class="lc-warning-detail lc-minor">${rows[0].material.warnings.map(w=>esc(w.label+': '+w.reason)).join(' ')}</p>`:''}
-    ${rows.map(row=>{const index=exportState.rows.indexOf(row),r=row.option.recipe,s=row.settings;return `<div class="lc-export-row"><label class="lc-check"><input type="checkbox" data-export-row="${index}" ${exportState.selected.has(row.key)?'checked':''} ${row.reason?'disabled':''}><span><b>${row.process==='cutting'?fmt(r.thicknessMm)+' mm · Cut':'Surface · Engrave'}${row.variant?' · '+esc(row.variant):''}</b> · ${esc(r.id)}<small>${esc(row.reason || (r.exactTest?'Exact successful test · '+r.testDate:'Starting point · '+r.evidence))}</small></span></label>
+    ${rows.map(row=>{const index=exportState.rows.indexOf(row),r=row.option.recipe,s=row.settings;return `<div class="lc-export-row"><label class="lc-check"><input type="checkbox" data-export-row="${index}" ${exportState.selected.has(row.key)?'checked':''} ${row.reason?'disabled':''}><span><b>${row.process==='cutting'?fmt(r.thicknessMm)+' mm · Cut':'Surface · '+esc(surfaceTitle(r))}${row.variant?' · '+esc(row.variant):''}</b> · ${esc(r.id)}<small>${esc(row.reason || (r.exactTest?'Exact successful test · '+r.testDate:'Starting point · '+r.evidence))}</small></span></label>
       ${row.speedAdjustment!=null && s.speed===row.speedAdjustment?`<p class="lc-minor">Starting speed ${fmt(speedDisplay(s.speed,profile().unit))} ${profile().unit} uses the recorded motion limit within the original ${rangeText(r.speedMmPerSec,true)} ${profile().unit} range. This adjustment is untested.</p>`:''}
       ${row.baseReason?'':`<div class="lc-export-values">${[['speed','Speed · '+profile().unit,speedDisplay(s.speed,profile().unit)],['minPower','Min · %',s.minPower],['maxPower','Max · %',s.maxPower],['passes','Passes',s.passes]].map(([key,label,value])=>`<label>${label}<input type="number" step="${key==='passes'?'1':'any'}" min="${key==='minPower'?'0':'0.001'}" ${key.includes('Power')?'max="100"':''} value="${fmt(value)}" data-export-value="${index}" data-key="${key}" aria-label="${esc(row.material.name)} ${esc(r.id)} ${label}"></label>`).join('')}</div>`}
     </div>`;}).join('')}</details>`).join('') || '<p class="lc-notice">No matching recipes. Try another filter.</p>';
@@ -19694,23 +19808,23 @@ function updateExportCounts() {
 function openGenerator(id,process,restored=null) {
   const m=materialById(id),s=stock(m),r=currentChoice(m,process).selected?.recipe,values=startingSettings(r),p=profile();
   generatorState=restored || {id:uid('grid'),materialId:id,profileId:p.id,profileSnapshot:clone(p),variant:s.variant,methodId:s.method,method:materialMethods(m,allTests()).find(x=>x.id===s.method)?.label,baseRecipeId:r?.id || '',date:today(),
-    config:{type:process,thicknessMm:s.thickness,rows:3,cols:3,speedMin:r?.speedMmPerSec?.min??null,speedMax:r?.speedMmPerSec?.max??null,powerMin:r?.powerPercent?.min??null,powerMax:r?.powerPercent?.max??null,
+    config:{type:process==='engraving'&&r?.engravingMode==='line'?'line':process,thicknessMm:s.thickness,rows:3,cols:3,speedMin:r?.speedMmPerSec?.min??null,speedMax:r?.speedMmPerSec?.max??null,powerMin:r?.powerPercent?.min??null,powerMax:r?.powerPercent?.max??null,
       minMode:r?.controllerPowerPercent?'fixed':'same',controllerMin:r?.controllerPowerPercent?.min??null,passes:values.passes??1,intervalMm:values.intervalMm,
-      cellMm:10,gapMm:6,marginMm:5,scrapWidth:100,scrapHeight:100,overscanMm:process==='engraving'?10:0,focusMm:values.focusMm,lensInches:values.lensInches,air:values.air,airOn:values.airOn,fitMin:-0.2,fitMax:0.2}};
+      cellMm:10,gapMm:6,marginMm:5,scrapWidth:100,scrapHeight:100,overscanMm:process==='engraving'&&r?.engravingMode!=='line'?10:0,focusMm:values.focusMm,lensInches:values.lensInches,air:values.air,airOn:values.airOn,fitMin:-0.2,fitMax:0.2}};
   const c=generatorState.config;
   openPanel('Generate a test',`<p class="lc-test-context">${esc(m.name)} · ${fmt(c.thicknessMm)} mm · ${esc(p.name)} · ${p.watts} W</p>
     ${m.warnings.length?`<p class="lc-notice lc-warning">${m.warnings.map(w=>esc(w.label+': '+w.reason)).join(' ')}</p>`:''}
-    <p class="lc-notice">Each grid cell gets its own editable LightBurn layer. Downloading a file does not record a successful test. Labels are included with Output OFF.</p>
+    <p class="lc-notice">Each grid cell gets its own editable LightBurn layer. Line engraving traces the square outline; Fill engraving scans its interior. Downloading a file does not record a successful test. Labels are included with Output OFF.</p>
     <form id="generator-form">${errorsBox}<div class="lc-form-grid">
-      ${selectField('type','Test type',[['cutting','Cutting speed / power'],['engraving','Engraving speed / power'],['kerf','Kerf / fit coupons']],c.type)}${num('thicknessMm','Stock thickness · mm',c.thicknessMm,'required min="0.001"')}
+      ${selectField('type','Test type',[['cutting','Cutting speed / power'],['engraving','Fill engraving speed / power'],['line','Line engraving speed / power'],['kerf','Kerf / fit coupons']],c.type)}${num('thicknessMm','Stock thickness · mm',c.thicknessMm,'required min="0.001"')}
       ${num('speedMin','Lowest speed · '+p.unit,speedDisplay(c.speedMin,p.unit),'required min="0.001"')}${num('speedMax','Highest speed · '+p.unit,speedDisplay(c.speedMax,p.unit),'required min="0.001"')}
       ${num('powerMin','Lowest Max power · %',c.powerMin,'required min="0.01" max="100"')}${num('powerMax','Highest Max power · %',c.powerMax,'required min="0.01" max="100"')}
       ${selectField('minMode','Controller Min power',[['same','Same as each cell’s Max'],['fixed','Fixed controller Min']],c.minMode)}${num('controllerMin','Fixed controller Min · %',c.controllerMin,'min="0" max="100"')}
       ${num('rows','Speed steps / rows',c.rows,'min="1" max="5" step="1" required')}${num('cols','Power / fit steps',c.cols,'min="1" max="5" step="1" required')}
-      ${num('passes','Passes',c.passes,'min="1" step="1" required')}${num('intervalMm','Engraving interval · mm',c.intervalMm,'min="0.001"')}
+      ${num('passes','Passes',c.passes,'min="1" step="1" required')}${num('intervalMm','Fill engraving interval · mm (unused for Line)',c.intervalMm,'min="0.001"')}
       ${num('scrapWidth','Scrap width · mm',c.scrapWidth,'min="1" required')}${num('scrapHeight','Scrap height · mm',c.scrapHeight,'min="1" required')}
       ${num('cellMm','Cell size · mm',c.cellMm,'min="4" required')}${num('gapMm','Gap · mm',c.gapMm,'min="0" required')}
-      ${num('marginMm','Outside margin · mm',c.marginMm,'min="0" required')}${num('overscanMm','Engraving travel allowance / side · mm',c.overscanMm,'min="0" required','Confirmed X acceleration adds its calculated deceleration distance if larger. Review DSP overscan in LightBurn.')}
+      ${num('marginMm','Outside margin · mm',c.marginMm,'min="0" required')}${num('overscanMm','Fill travel allowance / side · mm (unused for Line)',c.overscanMm,'min="0" required','Confirmed X acceleration adds its calculated deceleration distance if larger. Review DSP overscan in LightBurn.')}
     </div><details class="lc-section"><summary>Focus, air & fit allowances</summary><div class="lc-form-grid">
       ${num('focusMm','Manual focus below top · mm',c.focusMm)}${num('lensInches','Installed lens · inches',c.lensInches,'min="0.1"')}${field('air','Air setup',c.air,'maxlength="150"')}<label class="lc-check"><input name="airOn" type="checkbox" ${c.airOn?'checked':''}>Air-assist layer output on</label>
       ${num('fitMin','Minimum slot allowance · mm',c.fitMin)}${num('fitMax','Maximum slot allowance · mm',c.fitMax)}
@@ -19728,6 +19842,7 @@ function readGenerator() {
   for(const key of ['thicknessMm','rows','cols','powerMin','powerMax','controllerMin','passes','intervalMm','cellMm','gapMm','marginMm','scrapWidth','scrapHeight','overscanMm','focusMm','lensInches','fitMin','fitMax'])c[key]=readNum(data,key);
   for(const key of ['speedMin','speedMax'])c[key]=speedStorage(readNum(data,key),profile().unit);
   if(c.type==='kerf'){c.speedMin=c.speedMax;c.powerMax=c.powerMin;}
+  if(c.type==='line'){c.intervalMm=null;c.overscanMm=0;}
   return c;
 }
 function renderPattern() {
@@ -19811,7 +19926,7 @@ const actions = {
   generate:button=>openGenerator(button.dataset.id,button.dataset.process),
   'test-svg':()=>{if(generatorState.pattern.errors.length)throw new Error('Resolve the pattern errors first.');download(`${generatorState.materialId}-test.svg`,patternSvg(generatorState.pattern,generatorState.config),'image/svg+xml');saveGeneratedTest();},
   'test-project':()=>{if(!$('#test-review').checked)throw new Error('Review the test setup first.');download(`${generatorState.materialId}-${generatorState.config.type}-test.lbrn2`,projectXml(generatorState.pattern,generatorState.config,profile(),materialById(generatorState.materialId)),'application/xml');saveGeneratedTest();toast('Test project downloaded. Open it in LightBurn and verify Preview.');},
-  'record-cell':button=>{const cell=generatorState.pattern.cells[Number(button.dataset.index)],g=generatorState;if(!cell)return;saveGeneratedTest();const m=materialById(g.materialId);Object.assign(stock(m),{thickness:g.config.thicknessMm,variant:g.variant,method:g.methodId});openTest(g.materialId,cell.process,{...cell.settings,thicknessMm:g.config.thicknessMm,variant:g.variant,methodId:g.methodId,method:g.method,gridId:g.id,cellLabel:cell.label,notes:cell.fit!=null?`Fit allowance ${cell.fit} mm; slot width ${g.config.thicknessMm+cell.fit} mm.`:'',outcome:'observation'});},
+  'record-cell':button=>{const cell=generatorState.pattern.cells[Number(button.dataset.index)],g=generatorState;if(!cell)return;saveGeneratedTest();const m=materialById(g.materialId);Object.assign(stock(m),{thickness:g.config.thicknessMm,variant:g.variant,method:g.methodId});openTest(g.materialId,cell.process,{...cell.settings,thicknessMm:g.config.thicknessMm,variant:g.variant,methodId:cell.process==='engraving' ? ((cell.settings.engravingMode==='line') === /Line engraving/.test(g.method || '') ? g.methodId : cell.settings.engravingMode==='line'?'user-line':'user-engrave') : g.methodId,method:cell.settings.engravingMode==='line'?'Line engraving / scoring':cell.process==='engraving'?'Surface engraving':g.method,gridId:g.id,cellLabel:cell.label,notes:cell.fit!=null?`Fit allowance ${cell.fit} mm; slot width ${g.config.thicknessMm+cell.fit} mm.`:'',outcome:'observation'});},
   'resume-grid':button=>{const g=workspace.generatedTests.find(g=>g.id===button.dataset.id),p=workspace.profiles.find(p=>p.id===g.profileId);if(!p||profileSignature(p)!==profileSignature(g.profileSnapshot))throw new Error('The laser setup for this saved grid has changed. Its original settings are retained in the JSON backup.');if(!materialById(g.materialId))throw new Error('The material is unavailable.');workspace.activeProfileId=p.id;save();renderCatalog();openGenerator(g.materialId,g.config.type,clone(g));},
   workspace:openWorkspace,
   backup:()=>download(`laser-workspace-${today()}.json`,JSON.stringify(workspace,null,2),'application/json'),

@@ -66,7 +66,7 @@ export function validateProfile(p) {
 export function testComplete(t) {
   return positive(t.speed) && Number.isFinite(t.minPower) && t.minPower >= 0 && positive(t.maxPower) && t.minPower <= t.maxPower && t.maxPower <= 100 &&
     Number.isInteger(t.passes) && t.passes > 0 && positive(t.thicknessMm) && positive(t.lensInches) && Number.isFinite(t.focusMm) &&
-    Boolean(t.air?.trim()) && (t.process !== 'engraving' || positive(t.intervalMm));
+    Boolean(t.air?.trim()) && (t.process !== 'engraving' || t.engravingMode === 'line' || positive(t.intervalMm));
 }
 export const testSuccess = t => t.process === 'cutting' ? t.outcome === 'through' : t.outcome === 'good';
 export function testMatches(t, p, m) {
@@ -74,6 +74,7 @@ export function testMatches(t, p, m) {
 }
 export function validateTest(t) {
   const errors = [];
+  if (t.engravingMode != null && !['line','fill'].includes(t.engravingMode)) errors.push('Choose Line or Fill engraving.');
   if (!['cutting','engraving'].includes(t.process)) errors.push('Choose an operation.');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(t.date || '') || Number.isNaN(Date.parse(t.date))) errors.push('Enter a test date.');
   if (!positive(t.thicknessMm)) errors.push('Enter the stock thickness.');
@@ -87,7 +88,7 @@ export function validateTest(t) {
   return errors;
 }
 export function testRecipe(t) {
-  return { id: t.id, process: t.process, method: t.method || 'User test', thicknessMm: t.thicknessMm,
+  return { id: t.id, process: t.process, engravingMode: t.engravingMode || 'fill', method: t.method || 'User test', thicknessMm: t.thicknessMm,
     speedMmPerSec: { min: t.speed, max: t.speed }, powerPercent: { min: t.maxPower, max: t.maxPower },
     controllerPowerPercent: { min: t.minPower, max: t.maxPower }, passes: String(t.passes),
     focusBelowTopMm: t.focusMm, lensInches: t.lensInches,
@@ -184,12 +185,13 @@ export function limitErrors(settings, profile, process) {
   if (!positive(settings.speed)) errors.push('Exact speed is missing.');
   if (!positive(settings.maxPower) || settings.maxPower > 100 || !Number.isFinite(settings.minPower) || settings.minPower < 0 || settings.minPower > settings.maxPower) errors.push('Valid controller Min/Max power is required.');
   if (!Number.isInteger(settings.passes) || settings.passes < 1) errors.push('A whole pass count is required.');
-  const speedLimit = process === 'cutting' ? profile.maxCutSpeed : profile.maxEngraveSpeed;
+  const vector = process === 'cutting' || settings.engravingMode === 'line';
+  const speedLimit = vector ? profile.maxCutSpeed : profile.maxEngraveSpeed;
   if (speedLimit != null && settings.speed > speedLimit) errors.push(`Speed exceeds this laser’s ${fmt(speedLimit)} mm/s ${process} limit.`);
   if (profile.xMaxSpeed != null && settings.speed > profile.xMaxSpeed) errors.push('Speed exceeds the X-axis motion limit.');
-  if (process === 'cutting' && profile.yMaxSpeed != null && settings.speed > profile.yMaxSpeed) errors.push('Speed exceeds the Y-axis motion limit.');
+  if (vector && profile.yMaxSpeed != null && settings.speed > profile.yMaxSpeed) errors.push('Speed exceeds the Y-axis motion limit.');
   if (profile.maxPowerPercent != null && settings.maxPower > profile.maxPowerPercent) errors.push('Power exceeds the allowed command limit.');
   if (profile.firingPercent != null && settings.minPower < profile.firingPercent) errors.push('Minimum power is below the recorded firing threshold.');
-  if (process === 'engraving' && !positive(settings.intervalMm)) errors.push('Engraving line interval is missing.');
+  if (process === 'engraving' && !vector && !positive(settings.intervalMm)) errors.push('Engraving line interval is missing.');
   return errors;
 }

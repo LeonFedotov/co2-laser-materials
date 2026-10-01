@@ -100,7 +100,7 @@ function processPanel(m,process) {
   const speed=r?`${rangeText(r.speedMmPerSec,true)} ${profile().unit}`:'—';
   const power=r?.controllerPowerPercent?`${fmt(r.controllerPowerPercent.max)}% max / ${fmt(r.controllerPowerPercent.min)}% min`:r?`${rangeText(r.powerPercent)}% window`:'—';
   const pin=workspace.pins.find(p=>p.materialId===m.id && p.recipeId===r?.id && p.profileId===profile().id && p.thicknessMm===s.thickness && p.variant===s.variant && p.process===process);
-  const metrics=r?[['Speed',speed],['Power',power],['Passes',r.passes || 'Unspecified'],['Focus below top',settings.focusMm==null?'Unspecified':`${fmt(settings.focusMm)} mm`],['Lens',r.lensInches?`${r.lensInches}″`:'Unspecified'],...(cut?[]:[['Interval',r.intervalMm?`${fmt(r.intervalMm)} mm`:'Unspecified']])]:[];
+  const metrics=r?[['Speed',speed],['Power',power],['Passes',r.passes || 'Unspecified'],['Focus below top',settings.focusMm==null?'Unspecified':`${fmt(settings.focusMm)} mm`],['Lens',r.lensInches?`${r.lensInches}″`:'Unspecified'],...(cut?[]:[['Mode',r.engravingMode==='line'?'Line · surface scoring':'Fill · raster'],...(r.engravingMode==='line'?[]:[['Interval',r.intervalMm?`${fmt(r.intervalMm)} mm`:'Unspecified']])])]:[];
   return `<section class="lc-process" aria-label="${cut?'Cutting':'Engraving'}"><h3>${icon(cut?'scissors':'scan-line')}${cut?'Cutting':'Engraving & marking'}</h3><div class="lc-inline-fields">${control}${recipeControl}</div>
     <div class="lc-recipe-download"><button class="lc-btn" data-action="download-material" data-id="${m.id}" data-process="${process}" aria-label="Download ${esc(m.name)} ${esc(downloadLabel)} .clb" ${downloadReason?'disabled':''}>${icon('download')}Download ${esc(downloadLabel)} .clb</button><small>${downloadReason?esc(downloadReason):`One preset · ${esc(r.id)} · ${fmt(speedDisplay(exportRow.settings.speed,profile().unit))} ${profile().unit}${exportRow.speedAdjustment!=null?' (adjusted to machine limit; untested)':''}<br>Add with LightBurn’s Merge Library With.`}</small></div>
     ${r?`<p class="lc-evidence" data-kind="${selected.kind}">${esc(r.evidence)}</p><dl class="lc-settings">${metrics.map(([label,value])=>`<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>
@@ -215,7 +215,7 @@ function openMaterialForm(id) {
 function openTest(id,process,seed=null) {
   const m=materialById(id),s=stock(m),r=currentChoice(m,process).selected?.recipe,values=startingSettings(r);
   const exact = r?.exactTest || (r?.speedMmPerSec?.min===r?.speedMmPerSec?.max && positive(r?.speedMmPerSec?.min));
-  testDraft={ materialId:id, process, thicknessMm:s.thickness,variant:s.variant,methodId:s.method,method:process==='engraving'?materialMethods(m,allTests()).find(x=>x.id===s.method)?.label:'Through cutting',
+  testDraft={ materialId:id, process, engravingMode:r?.engravingMode || 'fill', thicknessMm:s.thickness,variant:s.variant,methodId:s.method,method:process==='engraving'?materialMethods(m,allTests()).find(x=>x.id===s.method)?.label:'Through cutting',
     baseRecipeId:r?.id || '',date:today(), speed:exact?values.speed:null, minPower:r?.controllerPowerPercent?.min??null,maxPower:r?.controllerPowerPercent?.max??(r?.powerPercent?.min===r?.powerPercent?.max?values.maxPower:null),
     passes:values.passes,focusMm:values.focusMm,lensInches:profile().lensConfirmed?profile().lensInches:values.lensInches,air:values.air,intervalMm:values.intervalMm,
     outcome:'observation',notes:'',supplier:m.supplier || '',batch:'',kerfMm:null,actualThicknessMm:null,photo:null,...seed };
@@ -223,14 +223,14 @@ function openTest(id,process,seed=null) {
 }
 function testForm(m,r) {
   const t=testDraft,p=profile(),cut=t.process==='cutting';
-  openPanel('Record a material test',`<p class="lc-test-context">${esc(m.name)} · ${fmt(t.thicknessMm)} mm · ${processName(t.process)} · ${esc(p.name)}</p>
+  openPanel('Record a material test',`<p class="lc-test-context">${esc(m.name)} · ${fmt(t.thicknessMm)} mm · ${t.engravingMode==='line'?'Line engraving':processName(t.process)} · ${esc(p.name)}</p>
     <p class="lc-notice">${t.cellLabel?`Cell ${esc(t.cellLabel)} settings are prefilled. Record the result after running it.`:'Enter the actual settings used. Unknown exact values may stay blank; the result will be a partial observation.'}${r?.speedMmPerSec?.min!==r?.speedMmPerSec?.max?` Reference speed: ${rangeText(r?.speedMmPerSec,true)} ${p.unit}.`:''}</p>
     <form id="test-form">${errorsBox}<div class="lc-form-grid">
       ${field('date','Test date',t.date,'type="date" required')}${num('thicknessMm','Nominal stock thickness · mm',t.thicknessMm,'required min="0.001"')}
       ${num('speed','Actual speed · '+p.unit,speedDisplay(t.speed,p.unit),'min="0.001" placeholder="Unknown"')}${num('passes','Passes used',t.passes,'step="1" min="1" placeholder="Unknown"')}
       ${num('minPower','Controller Min · %',t.minPower,'min="0" max="100" placeholder="Unknown"')}${num('maxPower','Controller Max · %',t.maxPower,'min="0" max="100" placeholder="Unknown"')}
       ${num('focusMm','Focus below top · mm',t.focusMm,'placeholder="Unknown"')}${num('lensInches','Installed lens · inches',t.lensInches,'min="0.1" placeholder="Unknown"')}
-      ${field('air','Air assist used',t.air,'placeholder="Pressure / flow, manual or off" maxlength="150"')}${cut?'':num('intervalMm','Line interval · mm',t.intervalMm,'min="0.001" placeholder="Unknown"')}
+      ${field('air','Air assist used',t.air,'placeholder="Pressure / flow, manual or off" maxlength="150"')}${cut||t.engravingMode==='line'?'':num('intervalMm','Line interval · mm',t.intervalMm,'min="0.001" placeholder="Unknown"')}
       ${selectField('outcome','Physical result',cut?[['observation','Observation only'],['through','Cut through'],['partial','Partial cut'],['failed','Failed']]:[['observation','Observation only'],['good','Good / usable'],['fair','Fair'],['poor','Poor / failed']],t.outcome)}
       ${textArea('notes','Notes / edge quality',t.notes,'maxlength="5000"')}
     </div><details class="lc-section"><summary>Stock, measurements & photo</summary><div class="lc-form-grid">
@@ -260,7 +260,7 @@ function renderExport() {
   const visible=filteredExportRows(),grouped=new Map();for(const row of visible){if(!grouped.has(row.material.id))grouped.set(row.material.id,[]);grouped.get(row.material.id).push(row);}
   $('#export-rows').innerHTML=[...grouped.values()].map(rows=>`<details class="lc-export-group" open><summary><input type="checkbox" data-export-parent="${rows[0].material.id}" aria-label="Select ${esc(rows[0].material.name)} recipes"><b>${esc(rows[0].material.name)}</b><span class="lc-minor">${rows.length} recipes</span></summary>
     ${rows[0].material.warnings.length?`<p class="lc-warning-detail lc-minor">${rows[0].material.warnings.map(w=>esc(w.label+': '+w.reason)).join(' ')}</p>`:''}
-    ${rows.map(row=>{const index=exportState.rows.indexOf(row),r=row.option.recipe,s=row.settings;return `<div class="lc-export-row"><label class="lc-check"><input type="checkbox" data-export-row="${index}" ${exportState.selected.has(row.key)?'checked':''} ${row.reason?'disabled':''}><span><b>${row.process==='cutting'?fmt(r.thicknessMm)+' mm · Cut':'Surface · Engrave'}${row.variant?' · '+esc(row.variant):''}</b> · ${esc(r.id)}<small>${esc(row.reason || (r.exactTest?'Exact successful test · '+r.testDate:'Starting point · '+r.evidence))}</small></span></label>
+    ${rows.map(row=>{const index=exportState.rows.indexOf(row),r=row.option.recipe,s=row.settings;return `<div class="lc-export-row"><label class="lc-check"><input type="checkbox" data-export-row="${index}" ${exportState.selected.has(row.key)?'checked':''} ${row.reason?'disabled':''}><span><b>${row.process==='cutting'?fmt(r.thicknessMm)+' mm · Cut':'Surface · '+esc(surfaceTitle(r))}${row.variant?' · '+esc(row.variant):''}</b> · ${esc(r.id)}<small>${esc(row.reason || (r.exactTest?'Exact successful test · '+r.testDate:'Starting point · '+r.evidence))}</small></span></label>
       ${row.speedAdjustment!=null && s.speed===row.speedAdjustment?`<p class="lc-minor">Starting speed ${fmt(speedDisplay(s.speed,profile().unit))} ${profile().unit} uses the recorded motion limit within the original ${rangeText(r.speedMmPerSec,true)} ${profile().unit} range. This adjustment is untested.</p>`:''}
       ${row.baseReason?'':`<div class="lc-export-values">${[['speed','Speed · '+profile().unit,speedDisplay(s.speed,profile().unit)],['minPower','Min · %',s.minPower],['maxPower','Max · %',s.maxPower],['passes','Passes',s.passes]].map(([key,label,value])=>`<label>${label}<input type="number" step="${key==='passes'?'1':'any'}" min="${key==='minPower'?'0':'0.001'}" ${key.includes('Power')?'max="100"':''} value="${fmt(value)}" data-export-value="${index}" data-key="${key}" aria-label="${esc(row.material.name)} ${esc(r.id)} ${label}"></label>`).join('')}</div>`}
     </div>`;}).join('')}</details>`).join('') || '<p class="lc-notice">No matching recipes. Try another filter.</p>';
@@ -275,23 +275,23 @@ function updateExportCounts() {
 function openGenerator(id,process,restored=null) {
   const m=materialById(id),s=stock(m),r=currentChoice(m,process).selected?.recipe,values=startingSettings(r),p=profile();
   generatorState=restored || {id:uid('grid'),materialId:id,profileId:p.id,profileSnapshot:clone(p),variant:s.variant,methodId:s.method,method:materialMethods(m,allTests()).find(x=>x.id===s.method)?.label,baseRecipeId:r?.id || '',date:today(),
-    config:{type:process,thicknessMm:s.thickness,rows:3,cols:3,speedMin:r?.speedMmPerSec?.min??null,speedMax:r?.speedMmPerSec?.max??null,powerMin:r?.powerPercent?.min??null,powerMax:r?.powerPercent?.max??null,
+    config:{type:process==='engraving'&&r?.engravingMode==='line'?'line':process,thicknessMm:s.thickness,rows:3,cols:3,speedMin:r?.speedMmPerSec?.min??null,speedMax:r?.speedMmPerSec?.max??null,powerMin:r?.powerPercent?.min??null,powerMax:r?.powerPercent?.max??null,
       minMode:r?.controllerPowerPercent?'fixed':'same',controllerMin:r?.controllerPowerPercent?.min??null,passes:values.passes??1,intervalMm:values.intervalMm,
-      cellMm:10,gapMm:6,marginMm:5,scrapWidth:100,scrapHeight:100,overscanMm:process==='engraving'?10:0,focusMm:values.focusMm,lensInches:values.lensInches,air:values.air,airOn:values.airOn,fitMin:-0.2,fitMax:0.2}};
+      cellMm:10,gapMm:6,marginMm:5,scrapWidth:100,scrapHeight:100,overscanMm:process==='engraving'&&r?.engravingMode!=='line'?10:0,focusMm:values.focusMm,lensInches:values.lensInches,air:values.air,airOn:values.airOn,fitMin:-0.2,fitMax:0.2}};
   const c=generatorState.config;
   openPanel('Generate a test',`<p class="lc-test-context">${esc(m.name)} · ${fmt(c.thicknessMm)} mm · ${esc(p.name)} · ${p.watts} W</p>
     ${m.warnings.length?`<p class="lc-notice lc-warning">${m.warnings.map(w=>esc(w.label+': '+w.reason)).join(' ')}</p>`:''}
-    <p class="lc-notice">Each grid cell gets its own editable LightBurn layer. Downloading a file does not record a successful test. Labels are included with Output OFF.</p>
+    <p class="lc-notice">Each grid cell gets its own editable LightBurn layer. Line engraving traces the square outline; Fill engraving scans its interior. Downloading a file does not record a successful test. Labels are included with Output OFF.</p>
     <form id="generator-form">${errorsBox}<div class="lc-form-grid">
-      ${selectField('type','Test type',[['cutting','Cutting speed / power'],['engraving','Engraving speed / power'],['kerf','Kerf / fit coupons']],c.type)}${num('thicknessMm','Stock thickness · mm',c.thicknessMm,'required min="0.001"')}
+      ${selectField('type','Test type',[['cutting','Cutting speed / power'],['engraving','Fill engraving speed / power'],['line','Line engraving speed / power'],['kerf','Kerf / fit coupons']],c.type)}${num('thicknessMm','Stock thickness · mm',c.thicknessMm,'required min="0.001"')}
       ${num('speedMin','Lowest speed · '+p.unit,speedDisplay(c.speedMin,p.unit),'required min="0.001"')}${num('speedMax','Highest speed · '+p.unit,speedDisplay(c.speedMax,p.unit),'required min="0.001"')}
       ${num('powerMin','Lowest Max power · %',c.powerMin,'required min="0.01" max="100"')}${num('powerMax','Highest Max power · %',c.powerMax,'required min="0.01" max="100"')}
       ${selectField('minMode','Controller Min power',[['same','Same as each cell’s Max'],['fixed','Fixed controller Min']],c.minMode)}${num('controllerMin','Fixed controller Min · %',c.controllerMin,'min="0" max="100"')}
       ${num('rows','Speed steps / rows',c.rows,'min="1" max="5" step="1" required')}${num('cols','Power / fit steps',c.cols,'min="1" max="5" step="1" required')}
-      ${num('passes','Passes',c.passes,'min="1" step="1" required')}${num('intervalMm','Engraving interval · mm',c.intervalMm,'min="0.001"')}
+      ${num('passes','Passes',c.passes,'min="1" step="1" required')}${num('intervalMm','Fill engraving interval · mm (unused for Line)',c.intervalMm,'min="0.001"')}
       ${num('scrapWidth','Scrap width · mm',c.scrapWidth,'min="1" required')}${num('scrapHeight','Scrap height · mm',c.scrapHeight,'min="1" required')}
       ${num('cellMm','Cell size · mm',c.cellMm,'min="4" required')}${num('gapMm','Gap · mm',c.gapMm,'min="0" required')}
-      ${num('marginMm','Outside margin · mm',c.marginMm,'min="0" required')}${num('overscanMm','Engraving travel allowance / side · mm',c.overscanMm,'min="0" required','Confirmed X acceleration adds its calculated deceleration distance if larger. Review DSP overscan in LightBurn.')}
+      ${num('marginMm','Outside margin · mm',c.marginMm,'min="0" required')}${num('overscanMm','Fill travel allowance / side · mm (unused for Line)',c.overscanMm,'min="0" required','Confirmed X acceleration adds its calculated deceleration distance if larger. Review DSP overscan in LightBurn.')}
     </div><details class="lc-section"><summary>Focus, air & fit allowances</summary><div class="lc-form-grid">
       ${num('focusMm','Manual focus below top · mm',c.focusMm)}${num('lensInches','Installed lens · inches',c.lensInches,'min="0.1"')}${field('air','Air setup',c.air,'maxlength="150"')}<label class="lc-check"><input name="airOn" type="checkbox" ${c.airOn?'checked':''}>Air-assist layer output on</label>
       ${num('fitMin','Minimum slot allowance · mm',c.fitMin)}${num('fitMax','Maximum slot allowance · mm',c.fitMax)}
@@ -309,6 +309,7 @@ function readGenerator() {
   for(const key of ['thicknessMm','rows','cols','powerMin','powerMax','controllerMin','passes','intervalMm','cellMm','gapMm','marginMm','scrapWidth','scrapHeight','overscanMm','focusMm','lensInches','fitMin','fitMax'])c[key]=readNum(data,key);
   for(const key of ['speedMin','speedMax'])c[key]=speedStorage(readNum(data,key),profile().unit);
   if(c.type==='kerf'){c.speedMin=c.speedMax;c.powerMax=c.powerMin;}
+  if(c.type==='line'){c.intervalMm=null;c.overscanMm=0;}
   return c;
 }
 function renderPattern() {
@@ -392,7 +393,7 @@ const actions = {
   generate:button=>openGenerator(button.dataset.id,button.dataset.process),
   'test-svg':()=>{if(generatorState.pattern.errors.length)throw new Error('Resolve the pattern errors first.');download(`${generatorState.materialId}-test.svg`,patternSvg(generatorState.pattern,generatorState.config),'image/svg+xml');saveGeneratedTest();},
   'test-project':()=>{if(!$('#test-review').checked)throw new Error('Review the test setup first.');download(`${generatorState.materialId}-${generatorState.config.type}-test.lbrn2`,projectXml(generatorState.pattern,generatorState.config,profile(),materialById(generatorState.materialId)),'application/xml');saveGeneratedTest();toast('Test project downloaded. Open it in LightBurn and verify Preview.');},
-  'record-cell':button=>{const cell=generatorState.pattern.cells[Number(button.dataset.index)],g=generatorState;if(!cell)return;saveGeneratedTest();const m=materialById(g.materialId);Object.assign(stock(m),{thickness:g.config.thicknessMm,variant:g.variant,method:g.methodId});openTest(g.materialId,cell.process,{...cell.settings,thicknessMm:g.config.thicknessMm,variant:g.variant,methodId:g.methodId,method:g.method,gridId:g.id,cellLabel:cell.label,notes:cell.fit!=null?`Fit allowance ${cell.fit} mm; slot width ${g.config.thicknessMm+cell.fit} mm.`:'',outcome:'observation'});},
+  'record-cell':button=>{const cell=generatorState.pattern.cells[Number(button.dataset.index)],g=generatorState;if(!cell)return;saveGeneratedTest();const m=materialById(g.materialId);Object.assign(stock(m),{thickness:g.config.thicknessMm,variant:g.variant,method:g.methodId});openTest(g.materialId,cell.process,{...cell.settings,thicknessMm:g.config.thicknessMm,variant:g.variant,methodId:cell.process==='engraving' ? ((cell.settings.engravingMode==='line') === /Line engraving/.test(g.method || '') ? g.methodId : cell.settings.engravingMode==='line'?'user-line':'user-engrave') : g.methodId,method:cell.settings.engravingMode==='line'?'Line engraving / scoring':cell.process==='engraving'?'Surface engraving':g.method,gridId:g.id,cellLabel:cell.label,notes:cell.fit!=null?`Fit allowance ${cell.fit} mm; slot width ${g.config.thicknessMm+cell.fit} mm.`:'',outcome:'observation'});},
   'resume-grid':button=>{const g=workspace.generatedTests.find(g=>g.id===button.dataset.id),p=workspace.profiles.find(p=>p.id===g.profileId);if(!p||profileSignature(p)!==profileSignature(g.profileSnapshot))throw new Error('The laser setup for this saved grid has changed. Its original settings are retained in the JSON backup.');if(!materialById(g.materialId))throw new Error('The material is unavailable.');workspace.activeProfileId=p.id;save();renderCatalog();openGenerator(g.materialId,g.config.type,clone(g));},
   workspace:openWorkspace,
   backup:()=>download(`laser-workspace-${today()}.json`,JSON.stringify(workspace,null,2),'application/json'),
