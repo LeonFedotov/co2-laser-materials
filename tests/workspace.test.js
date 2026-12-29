@@ -109,5 +109,5 @@ test('private sync rejects public repos and prevents stale writes',async()=>{
 test('standalone build has parseable scripts, preserved analytics, and one source-data copy',()=>{
   const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
   for(const match of html.matchAll(/<script>([\s\S]*?)<\/script>/g))assert.doesNotThrow(()=>new vm.Script(match[1]));
-  assert.match(html,/metrics\.localheist\.com/);assert.match(html,/setSiteId', '11'/);assert.equal((html.match(/const materials =/g)||[]).length,1);
+  assert.match(html,/<script async src="https:\/\/leonfedotov\.com\/js\/analytics\.js" data-site="11"><\/script>/);assert.match(html,/<noscript>.*matomo\.php\?idsite=11&amp;rec=1&amp;bots=1&amp;dimension1=noscript/);assert.equal(html.includes('_paq'),false);assert.equal((html.match(/const materials =/g)||[]).length,1);
 });
